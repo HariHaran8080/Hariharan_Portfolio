@@ -7,7 +7,7 @@ export const projects: Project[] = [
       'An interactive prompt engineering and testing workspace to experiment with, evaluate, and fine-tune system prompts, model parameters, and AI workflows in real-time.',
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'AI Prompting'],
     github: 'https://github.com/HariHaran8080/Prompt-Playground',
-    demo: 'https://prompt-playground-dt2l8vt12-hariharan-ts-projects.vercel.app/',
+    demo: 'https://prompt-playground-alpha-virid.vercel.app/',
   },
   {
     name: 'Website Security Posture Audit',
