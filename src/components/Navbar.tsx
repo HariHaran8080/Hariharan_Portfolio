@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { siteConfig } from '../data/config';
 import RollingText from './RollingText';
 
@@ -166,13 +166,13 @@ export default function Navbar() {
             <a
               id="resume-btn"
               href={siteConfig.resume}
-              target="_blank"
-              rel="noopener noreferrer"
+              download="Hariharan_T_Resume.pdf"
+              aria-label="Download Resume (PDF)"
               className="btn-slide-fill inline-flex items-center justify-center px-3 py-2 md:px-5 md:py-2.5 min-h-[40px] md:min-h-[44px] bg-[#000000] text-[#FFFFFF] font-mono font-bold text-[11px] md:text-xs tracking-[0.12em] md:tracking-[0.14em] uppercase rounded-none border border-black/20 cursor-pointer shadow-none hover:bg-neutral-900 active:scale-[0.97] transition-transform"
             >
               <span className="btn-content">
                 RESUME
-                <span className="font-mono font-bold leading-none" aria-hidden="true">&gt;</span>
+                <Download size={14} strokeWidth={2.5} aria-hidden="true" />
               </span>
             </a>
 
@@ -209,13 +209,14 @@ export default function Navbar() {
             <li className="pt-2 border-t mt-1 border-black/10">
               <a
                 href={siteConfig.resume}
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Hariharan_T_Resume.pdf"
+                aria-label="Download Resume (PDF)"
+                onClick={() => setMobileOpen(false)}
                 className="btn-slide-fill flex items-center justify-between font-mono text-xs font-bold uppercase tracking-[0.14em] bg-[#000000] text-[#FFFFFF] px-5 py-3 min-h-[44px] rounded-none border border-black/20 active:scale-[0.97] transition-transform"
               >
                 <span className="btn-content w-full flex items-center justify-between">
                   <span>RESUME</span>
-                  <span className="font-mono font-bold leading-none" aria-hidden="true">&gt;</span>
+                  <Download size={15} strokeWidth={2.5} aria-hidden="true" />
                 </span>
               </a>
             </li>
