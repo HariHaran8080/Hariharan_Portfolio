@@ -1,0 +1,380 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Metric-matched font fallbacks (prevents CLS when web fonts swap in) ── */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Consolas'), local('Courier New'), local('DejaVu Sans Mono');
+  size-adjust: 109%;
+  ascent-override: 93%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
+/* ── Custom Properties ───────────────────────────────────────────────────── */
+:root {
+  --bg: #000000;
+  --surface: #141414;
+  --surface-card: #181818;
+  --border: #242424;
+  --border-subtle: #1c1c1c;
+  --text: #f0f0f0;
+  --muted: #8e8e8e;
+  --accent: #FFE600;        /* Motion Yellow */
+  --accent-hover: #E6CF00;  /* Slightly darker on hover */
+  --font: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+
+  /* ── PullCord positioning & ink ─────────────────────────────────────────── */
+  --pullcord-top: 80px;
+  --pullcord-right: 4rem;
+  --pullcord-z: 200;
+  --pullcord-ink: rgba(255, 255, 255, 0.35);
+}
+
+html.light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-card: #ffffff;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #FFE600;        /* Motion Yellow */
+  --accent-hover: #E6CF00;  /* Slightly darker on hover */
+
+  /* PullCord ink adapts to light mode */
+  --pullcord-ink: rgba(0, 0, 0, 0.65);
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+  background-color: var(--bg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  max-width: 100%;
+}
+
+
+/* ── Selection ───────────────────────────────────────────────────────────── */
+::selection {
+  background: #FFE600;
+  color: #000000;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 0px;
+  display: none;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: transparent;
+}
+
+/* ── Focus ───────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Section Spacing & Offscreen Layout Deferral ─────────────────────────── */
+.section {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 140px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* ── Sharp Black Terminal Box ─────────────────────────────────────────── */
+.terminal-glossy-black {
+  position: relative;
+  background: #000000;
+  border-radius: 0px !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.terminal-glossy-black:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* Top glass specular reflection sheen */
+.terminal-glossy-black::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.02) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Diagonal glass light-streak highlight */
+.terminal-glossy-black::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 44%,
+    rgba(255, 255, 255, 0.03) 48%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.02) 52%,
+    transparent 56%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transform: rotate(-10deg);
+}
+
+.terminal-glossy-black > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Section Heading ─────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+/* ── Underline Accent ────────────────────────────────────────────────────── */
+.underline-accent {
+  display: inline-block;
+  position: relative;
+}
+
+.underline-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+/* ── CodePen brryVq Slide-Fill Button Effect ────────────────────────────── */
+.btn-slide-fill {
+  position: relative;
+  /* No overflow:hidden — lets RollingText animation breathe */
+  border-radius: 0px !important;
+  isolation: isolate;           /* creates a new stacking context */
+}
+
+/* Only the direct .btn-content child sits above the fill */
+.btn-slide-fill > .btn-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The sliding fill pseudo-element */
+.btn-slide-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: #FFFFFF;
+  transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+.btn-slide-fill:hover::after {
+  width: 100%;
+}
+
+.btn-slide-fill:hover {
+  color: #000000 !important;
+  border-color: #FFFFFF !important;
+}
+
+/* ── PullCord: cord-hint annotation ─────────────────────────────────────── */
+.cord-hint {
+  position: fixed;
+  top: calc(var(--pullcord-top, 0px) + 155px);
+  right: calc(var(--pullcord-right, 4rem) + 16px);
+  transform: translateX(100%);
+  z-index: 199;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  color: #ffffff;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.3s ease;
+  /* Waits out the cord's drop-in */
+  animation: cord-hint-in 0.5s 1.2s ease both;
+}
+
+html.light .cord-hint {
+  color: #000000;
+}
+
+.cord-hint-text {
+  font-family: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 0.92;
+  text-align: left;
+  letter-spacing: -0.01em;
+  color: currentColor;
+  transform: rotate(3deg);
+}
+
+/* 16deg tilt flipped horizontally sweeps up to the left into the knob */
+.cord-hint-arrow {
+  flex: none;
+  transform: scaleX(-1) rotate(16deg);
+  transform-origin: center;
+  color: currentColor;
+}
+
+@keyframes cord-hint-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(100%) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cord-hint {
+    animation: none;
+  }
+}
+
+/* Hide PullCord and all associated cord elements on mobile viewports (< 768px) */
+@media (max-width: 767px) {
+  .pullcord,
+  .pullcord-inner,
+  .cord-hint,
+  .cord-hover-zone {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Invisible hit area covering the pull-cord */
+.cord-hover-zone {
+  position: fixed;
+  top: var(--pullcord-top, 80px);
+  right: var(--pullcord-right, 4rem);
+  width: 64px;
+  height: 200px;
+  z-index: 198;
+  pointer-events: auto;
+  cursor: grab;
+}

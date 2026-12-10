@@ -1,0 +1,541 @@
+/* ── Contact Receipt Printer Styles ─────────────────────────────────────────── */
+
+.receipt-printer-scope {
+  --paper: #f6f2e7;
+  --ink: #26241f;
+  --ink-soft: #5c584a;
+  --housing-1: #3a3835;
+  --housing-2: #1f1e1c;
+  --accent: #e2542c;
+  --led-off: #4a2620;
+  --led-on: #ff5b3a;
+}
+
+/* small Home pill, inline next to CONTACT / 01 */
+.home-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #55534b;
+  color: #f2efe6;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+  user-select: none;
+}
+.home-btn:hover {
+  background: #65635a;
+  color: #ffffff;
+}
+.home-btn:active {
+  transform: scale(0.96);
+}
+.home-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.machine {
+  position: relative;
+  width: min(320px, calc(100% - 20px));
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .machine {
+    margin: 0;
+  }
+}
+
+/* ── Pager Housing (Redesigned matching reference image) ───────────────────── */
+.printer {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(165deg, var(--housing-1) 0%, #262522 50%, var(--housing-2) 100%);
+  border-radius: 28px;
+  padding: 16px 16px 10px;
+  box-shadow:
+    0 26px 50px -15px rgba(0,0,0,0.85),
+    inset 0 2px 1px rgba(255,255,255,0.18),
+    inset 0 -3px 8px rgba(0,0,0,0.65),
+    0 0 0 2px #141312;
+  z-index: 4;
+}
+
+.printer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.printer-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 2px 4px rgba(0,0,0,0.5);
+  background: #23221f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.printer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Pager Screen Bezel (Recessed dark bezel from image) ─────────────────── */
+.inner-box {
+  background: #181715;
+  border: 2px solid #100f0e;
+  border-radius: 18px;
+  padding: 8px;
+  box-shadow:
+    inset 0 4px 8px rgba(0,0,0,0.8),
+    0 1px 1px rgba(255,255,255,0.08);
+}
+
+/* ── Retro Green LCD Screen (matching image) ────────────────────────────── */
+.pager-lcd {
+  background: linear-gradient(180deg, #96cb43 0%, #85be32 100%);
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid #70a624;
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,0.3),
+    inset 0 -1px 2px rgba(255,255,255,0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scanlines overlay */
+.pager-lcd::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.06) 2px,
+    rgba(0,0,0,0.06) 3px
+  );
+  pointer-events: none;
+}
+
+.lcd-header {
+  color: #213507;
+  border-bottom: 1px dashed rgba(33, 53, 7, 0.35);
+  font-family: 'JetBrains Mono', 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Pager Control Buttons Row (Underneath screen, matching image) ───────── */
+.pager-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 4px 4px;
+}
+
+.pager-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #32312d 0%, #1e1d1b 100%);
+  border: 1.5px solid #141312;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.18),
+    0 3px 6px rgba(0,0,0,0.65);
+  color: #a39e8c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.pager-btn:hover {
+  background: linear-gradient(180deg, #3d3b37 0%, #262522 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pager-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Glowing Green Power Button (matching green power icon in image) */
+.pager-power-btn {
+  width: 44px;
+  height: 34px;
+  border-radius: 17px;
+}
+
+.pager-power-btn .power-icon {
+  width: 16px;
+  height: 16px;
+  stroke: #48bb78;
+  filter: drop-shadow(0 0 3px rgba(72, 187, 120, 0.7));
+  transition: all 0.2s ease;
+}
+
+.pager-power-btn:hover .power-icon {
+  stroke: #68d391;
+  filter: drop-shadow(0 0 6px rgba(104, 211, 145, 0.95));
+}
+
+.pager-power-btn.active .power-icon {
+  animation: pulse-power 0.8s infinite alternate;
+}
+
+@keyframes pulse-power {
+  from { stroke: #48bb78; filter: drop-shadow(0 0 2px rgba(72,187,120,0.5)); }
+  to { stroke: #9ae6b4; filter: drop-shadow(0 0 8px rgba(154,230,180,1)); }
+}
+
+/* ── Exit Slot ──────────────────────────────────────────────────────────── */
+.slot {
+  position: relative;
+  height: 8px;
+  background: #0b0b0a;
+  border-radius: 4px;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.85);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(150,203,67,0) 0%, rgba(150,203,67,0.8) 50%, rgba(150,203,67,0) 100%);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.slot.busy::after {
+  opacity: 1;
+  animation: receipt-sweep 1s linear infinite;
+}
+
+@keyframes receipt-sweep {
+  to { transform: translateX(100%); }
+}
+
+/* ── Fetch status row inside green LCD ──────────────────────────────────── */
+.fetch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.spinner-ring {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(22, 35, 7, 0.35);
+  border-top-color: #162307;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  animation: receipt-spin 0.7s linear infinite;
+}
+
+.fetch-row.loading .spinner-ring {
+  opacity: 1;
+}
+
+.fetch-row .check-ring {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #162307;
+  flex-shrink: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.fetch-row .check-ring svg {
+  width: 10px;
+  height: 10px;
+  stroke: #96cb43;
+}
+
+.fetch-row.done .check-ring {
+  display: flex;
+}
+
+.fetch-row.done .spinner-ring {
+  display: none;
+}
+
+@keyframes receipt-spin {
+  to { transform: rotate(360deg); }
+}
+
+.fetch-row .label {
+  font-family: 'JetBrains Mono', "Courier New", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #162307;
+  letter-spacing: 0.02em;
+}
+
+.fetch-row .label .accent {
+  color: #121c04;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fetch-row .label .ok {
+  color: #162307;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 800;
+}
+
+/* paper */
+.paper-track {
+  width: min(284px, calc(100% - 24px));
+  max-width: 95%;
+  overflow: hidden;
+  height: 0;
+  transition: height 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+  margin-top: -14px;
+}
+
+.paper-track.feeding {
+  height: 485px;
+  transition: height 1.6s steps(24, end);
+}
+
+.receipt {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px 18px 22px;
+  box-shadow: 0 26px 40px -18px rgba(0,0,0,0.6);
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%,
+    94% 95%, 88% 100%, 82% 95%, 76% 100%, 70% 95%, 64% 100%,
+    58% 95%, 52% 100%, 46% 95%, 40% 100%, 34% 95%, 28% 100%,
+    22% 95%, 16% 100%, 10% 95%, 4% 100%, 0 96%
+  );
+  position: relative;
+}
+
+.receipt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    transparent 0px, transparent 27px, rgba(0,0,0,0.03) 27px, rgba(0,0,0,0.03) 28px
+  );
+  pointer-events: none;
+}
+
+.r-logo {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.r-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.r-title {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.r-sub {
+  text-align: center;
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  letter-spacing: 0.04em;
+}
+
+.r-timestamp {
+  text-align: center;
+  font-size: 9.5px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed #c6c0ac;
+  margin: 12px 0;
+}
+
+.receipt-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 6px 0;
+  min-height: 44px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.paper-track.printed .receipt-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.paper-track.printed .receipt-line:nth-of-type(1) {
+  transition-delay: 0.2s;
+}
+
+.paper-track.printed .receipt-line:nth-of-type(2) {
+  transition-delay: 0.4s;
+}
+
+.paper-track.printed .receipt-line:nth-of-type(3) {
+  transition-delay: 0.6s;
+}
+
+.receipt-line .k {
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.receipt-line .dots {
+  flex: 1;
+  border-bottom: 1px dotted #c6c0ac;
+  transform: translateY(-1px);
+  min-width: 8px;
+}
+
+.receipt-line .v {
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.receipt-line:hover .v {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: #000000;
+}
+
+.receipt-barcode {
+  height: 32px;
+  margin: 14px 0 6px;
+  background: repeating-linear-gradient(
+    90deg, var(--ink) 0px, var(--ink) 2px, transparent 2px, transparent 5px
+  );
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.paper-track.printed .receipt-barcode {
+  opacity: 1;
+  transition: opacity 0.4s ease 0.8s;
+}
+
+.r-code {
+  text-align: center;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.paper-track.printed .r-code {
+  opacity: 1;
+  transition: opacity 0.4s ease 0.9s;
+}
+
+.receipt-thanks {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.paper-track.printed .receipt-thanks {
+  opacity: 1;
+  transition: opacity 0.4s ease 1s;
+}
+
+/* Reprint trigger action button underneath machine */
+.reprint-btn {
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #8f8a78;
+  font-family: 'JetBrains Mono', "Courier New", monospace;
+  font-size: 11px;
+  padding: 8px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reprint-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #f2efe6;
+}
