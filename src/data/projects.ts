@@ -23,7 +23,7 @@ export const projects: Project[] = [
       'A full-stack creative web application for designing and organizing digital stickers with interactive canvas manipulation, automatic background removal, and multi-format exports.',
     tech: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
     github: 'https://github.com/HariHaran8080/Smart-Sticker-App',
-    demo: 'https://smart-sticker-app.vercel.app',
+    demo: 'https://smart-sticker-app-client.vercel.app/',
   },
   {
     name: 'Food Rescue Network',
