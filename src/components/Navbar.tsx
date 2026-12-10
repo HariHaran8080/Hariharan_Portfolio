@@ -119,7 +119,7 @@ export default function Navbar() {
         }`}
       >
         <nav
-          className="max-w-container mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between"
+          className="max-w-container mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2"
           aria-label="Main navigation"
         >
           {/* ── Logo ───────────────────────────────────────────────────── */}
@@ -162,13 +162,13 @@ export default function Navbar() {
           </ul>
 
           {/* ── Right: Resume CTA + mobile toggle ─────────────────────── */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <a
               id="resume-btn"
               href={siteConfig.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-slide-fill hidden md:inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] bg-[#000000] text-[#FFFFFF] font-mono font-bold text-xs tracking-[0.14em] uppercase rounded-none border border-black/20 cursor-pointer shadow-none hover:bg-neutral-900 active:scale-[0.97] transition-transform"
+              className="btn-slide-fill inline-flex items-center justify-center px-3 py-2 md:px-5 md:py-2.5 min-h-[40px] md:min-h-[44px] bg-[#000000] text-[#FFFFFF] font-mono font-bold text-[11px] md:text-xs tracking-[0.12em] md:tracking-[0.14em] uppercase rounded-none border border-black/20 cursor-pointer shadow-none hover:bg-neutral-900 active:scale-[0.97] transition-transform"
             >
               <span className="btn-content">
                 RESUME
